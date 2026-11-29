@@ -1,0 +1,1 @@
+---\nname: Analyzer bug\nabout: Report incorrect APK analysis\ntitle: '[Bug] '\nlabels: bug\n---\n\n**What happened?**\n\n**Expected result**\n\n**Analyzer output (remove private data)**\n
