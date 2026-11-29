@@ -1,0 +1,19 @@
+name: APK Toolchain Check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/**"
+      - "Dockerfile.tools"
+      - ".github/workflows/toolchain-check.yml"
+jobs:
+  inspect-toolchain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk adb android-sdk-build-tools apktool jadx cmake ninja-build clang llvm binutils file unzip zip
+      - name: Check tools
+        run: bash tools/check_toolchain.sh
