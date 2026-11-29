@@ -1,0 +1,11 @@
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash ca-certificates curl wget unzip zip file binutils \
+    openjdk-17-jdk adb android-sdk-build-tools \
+    apktool jadx cmake ninja-build clang llvm python3 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+COPY tools/ /work/tools/
+RUN chmod +x /work/tools/*.sh
+CMD ["bash"]
