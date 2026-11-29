@@ -15,3 +15,13 @@ def test_arm64():
  assert "arm64-v8a" in r["abi_folders"]
 def test_manifest_required():
  with pytest.raises(AnalysisError): analyze_apk(make({"classes.dex":b"fake"}))
+
+def test_web_health():
+    from app import app
+    assert app.test_client().get("/health").status_code == 200
+def test_porting_kit_download():
+    from app import app
+    response=app.test_client().get("/porting-kit.zip")
+    assert response.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(response.data)) as z:
+        assert "app/src/main/cpp/CMakeLists.txt" in z.namelist()
